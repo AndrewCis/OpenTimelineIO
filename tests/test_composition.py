@@ -1768,6 +1768,25 @@ class TrackTest(unittest.TestCase, otio_test_utils.OTIOAssertions):
                 with self.assertRaisesRegex(ValueError, "Cannot determine duration"):
                     track.child_at_time(otio.opentime.RationalTime(12, 24))
 
+                for operation in (track.available_range, track.duration):
+                    with self.subTest(operation=operation.__name__):
+                        with self.assertRaisesRegex(ValueError, "Cannot determine duration"):
+                            operation()
+
+    def test_track_duration_with_explicit_source_range(self):
+        source_range = otio.opentime.TimeRange(
+            otio.opentime.RationalTime(12, 24),
+            otio.opentime.RationalTime(24, 24)
+        )
+        track = otio.schema.Track(
+            source_range=source_range,
+            children=[otio.core.Composable(name="No duration")]
+        )
+
+        self.assertEqual(track.duration(), source_range.duration)
+        with self.assertRaisesRegex(ValueError, "Cannot determine duration"):
+            track.available_range()
+
 
 class EdgeCases(unittest.TestCase):
 

@@ -120,13 +120,15 @@ Track::available_range(ErrorStatus* error_status) const
     RationalTime duration;
     for (const auto& child: children())
     {
-        if (auto item = dynamic_retainer_cast<Item>(child))
+        if (dynamic_retainer_cast<Transition>(child))
         {
-            duration += item->duration(error_status);
-            if (is_error(error_status))
-            {
-                return TimeRange();
-            }
+            continue;
+        }
+
+        duration += child->duration(error_status);
+        if (is_error(error_status))
+        {
+            return TimeRange();
         }
     }
 
