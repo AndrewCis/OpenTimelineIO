@@ -1770,7 +1770,9 @@ class TrackTest(unittest.TestCase, otio_test_utils.OTIOAssertions):
 
                 for operation in (track.available_range, track.duration):
                     with self.subTest(operation=operation.__name__):
-                        with self.assertRaisesRegex(ValueError, "Cannot determine duration"):
+                        with self.assertRaisesRegex(
+                            ValueError, "Cannot determine duration"
+                        ):
                             operation()
 
     def test_track_duration_with_explicit_source_range(self):
